@@ -6,6 +6,7 @@ import usersRouter from "./users";
 import enhanceRouter from "./enhance";
 import statsRouter from "./stats";
 import storageRouter from "./storage";
+import collectionsRouter from "./collections";
 
 const router: IRouter = Router();
 
@@ -15,6 +16,7 @@ router.use("/categories", categoriesRouter);
 router.use("/users", usersRouter);
 router.use("/enhance", enhanceRouter);
 router.use("/stats", statsRouter);
+router.use("/collections", collectionsRouter);
 router.use(storageRouter);
 
 export default router;

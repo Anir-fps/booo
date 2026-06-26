@@ -5,6 +5,25 @@
  * FoxPrompt API specification
  * OpenAPI spec version: 0.1.0
  */
+export interface Collection {
+  id: number;
+  name: string;
+  clerkId: string;
+  isPublic: boolean;
+  promptCount: number;
+  createdAt: string;
+}
+
+export interface CollectionInput {
+  /** @minLength 1 */
+  name: string;
+  isPublic?: boolean;
+}
+
+export interface AddPromptToCollectionInput {
+  promptId: number;
+}
+
 export interface HealthStatus {
   status: string;
 }
@@ -158,5 +177,9 @@ limit?: number;
 
 export type GetTrendingPromptsParams = {
 limit?: number;
+};
+
+export type AddPromptToCollection201 = {
+  success?: boolean;
 };
 

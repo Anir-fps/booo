@@ -20,7 +20,11 @@ import type {
 } from '@tanstack/react-query';
 
 import type {
+  AddPromptToCollection201,
+  AddPromptToCollectionInput,
   Category,
+  Collection,
+  CollectionInput,
   CopyResult,
   EnhanceInput,
   EnhanceResult,
@@ -1399,4 +1403,443 @@ export function useGetMyPrompts<TData = Awaited<ReturnType<typeof getMyPrompts>>
 
 
 
+
+export const getGetMyCollectionsUrl = () => {
+
+
+
+
+  return `/api/collections/mine`
+}
+
+/**
+ * @summary Get current user's collections
+ */
+export const getMyCollections = async ( options?: RequestInit): Promise<Collection[]> => {
+
+  return customFetch<Collection[]>(getGetMyCollectionsUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetMyCollectionsQueryKey = () => {
+    return [
+    `/api/collections/mine`
+    ] as const;
+    }
+
+
+export const getGetMyCollectionsQueryOptions = <TData = Awaited<ReturnType<typeof getMyCollections>>, TError = ErrorType<void>>( options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getMyCollections>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetMyCollectionsQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getMyCollections>>> = ({ signal }) => getMyCollections({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getMyCollections>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type GetMyCollectionsQueryResult = NonNullable<Awaited<ReturnType<typeof getMyCollections>>>
+export type GetMyCollectionsQueryError = ErrorType<void>
+
+
+/**
+ * @summary Get current user's collections
+ */
+
+export function useGetMyCollections<TData = Awaited<ReturnType<typeof getMyCollections>>, TError = ErrorType<void>>(
+  options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getMyCollections>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getGetMyCollectionsQueryOptions(options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+
+
+
+
+
+
+export const getCreateCollectionUrl = () => {
+
+
+
+
+  return `/api/collections`
+}
+
+/**
+ * @summary Create a new collection
+ */
+export const createCollection = async (collectionInput: CollectionInput, options?: RequestInit): Promise<Collection> => {
+
+  return customFetch<Collection>(getCreateCollectionUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(
+      collectionInput,)
+  }
+);}
+
+
+
+
+export const getCreateCollectionMutationOptions = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createCollection>>, TError,{data: BodyType<CollectionInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof createCollection>>, TError,{data: BodyType<CollectionInput>}, TContext> => {
+
+const mutationKey = ['createCollection'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof createCollection>>, {data: BodyType<CollectionInput>}> = (props) => {
+          const {data} = props ?? {};
+
+          return  createCollection(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type CreateCollectionMutationResult = NonNullable<Awaited<ReturnType<typeof createCollection>>>
+    export type CreateCollectionMutationBody = BodyType<CollectionInput>
+    export type CreateCollectionMutationError = ErrorType<void>
+
+    /**
+ * @summary Create a new collection
+ */
+export const useCreateCollection = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createCollection>>, TError,{data: BodyType<CollectionInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof createCollection>>,
+        TError,
+        {data: BodyType<CollectionInput>},
+        TContext
+      > => {
+      return useMutation(getCreateCollectionMutationOptions(options));
+    }
+
+export const getDeleteCollectionUrl = (id: number,) => {
+
+
+
+
+  return `/api/collections/${id}`
+}
+
+/**
+ * @summary Delete a collection
+ */
+export const deleteCollection = async (id: number, options?: RequestInit): Promise<void> => {
+
+  return customFetch<void>(getDeleteCollectionUrl(id),
+  {
+    ...options,
+    method: 'DELETE'
+
+
+  }
+);}
+
+
+
+
+export const getDeleteCollectionMutationOptions = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteCollection>>, TError,{id: number}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof deleteCollection>>, TError,{id: number}, TContext> => {
+
+const mutationKey = ['deleteCollection'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof deleteCollection>>, {id: number}> = (props) => {
+          const {id} = props ?? {};
+
+          return  deleteCollection(id,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type DeleteCollectionMutationResult = NonNullable<Awaited<ReturnType<typeof deleteCollection>>>
+
+    export type DeleteCollectionMutationError = ErrorType<void>
+
+    /**
+ * @summary Delete a collection
+ */
+export const useDeleteCollection = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteCollection>>, TError,{id: number}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof deleteCollection>>,
+        TError,
+        {id: number},
+        TContext
+      > => {
+      return useMutation(getDeleteCollectionMutationOptions(options));
+    }
+
+export const getGetCollectionPromptsUrl = (id: number,) => {
+
+
+
+
+  return `/api/collections/${id}/prompts`
+}
+
+/**
+ * @summary Get prompts in a collection
+ */
+export const getCollectionPrompts = async (id: number, options?: RequestInit): Promise<Prompt[]> => {
+
+  return customFetch<Prompt[]>(getGetCollectionPromptsUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetCollectionPromptsQueryKey = (id: number,) => {
+    return [
+    `/api/collections/${id}/prompts`
+    ] as const;
+    }
+
+
+export const getGetCollectionPromptsQueryOptions = <TData = Awaited<ReturnType<typeof getCollectionPrompts>>, TError = ErrorType<void>>(id: number, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getCollectionPrompts>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetCollectionPromptsQueryKey(id);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getCollectionPrompts>>> = ({ signal }) => getCollectionPrompts(id, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: !!(id), ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getCollectionPrompts>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type GetCollectionPromptsQueryResult = NonNullable<Awaited<ReturnType<typeof getCollectionPrompts>>>
+export type GetCollectionPromptsQueryError = ErrorType<void>
+
+
+/**
+ * @summary Get prompts in a collection
+ */
+
+export function useGetCollectionPrompts<TData = Awaited<ReturnType<typeof getCollectionPrompts>>, TError = ErrorType<void>>(
+ id: number, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getCollectionPrompts>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getGetCollectionPromptsQueryOptions(id,options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+
+
+
+
+
+
+export const getAddPromptToCollectionUrl = (id: number,) => {
+
+
+
+
+  return `/api/collections/${id}/prompts`
+}
+
+/**
+ * @summary Add a prompt to a collection
+ */
+export const addPromptToCollection = async (id: number,
+    addPromptToCollectionInput: AddPromptToCollectionInput, options?: RequestInit): Promise<AddPromptToCollection201> => {
+
+  return customFetch<AddPromptToCollection201>(getAddPromptToCollectionUrl(id),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(
+      addPromptToCollectionInput,)
+  }
+);}
+
+
+
+
+export const getAddPromptToCollectionMutationOptions = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof addPromptToCollection>>, TError,{id: number;data: BodyType<AddPromptToCollectionInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof addPromptToCollection>>, TError,{id: number;data: BodyType<AddPromptToCollectionInput>}, TContext> => {
+
+const mutationKey = ['addPromptToCollection'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof addPromptToCollection>>, {id: number;data: BodyType<AddPromptToCollectionInput>}> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  addPromptToCollection(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type AddPromptToCollectionMutationResult = NonNullable<Awaited<ReturnType<typeof addPromptToCollection>>>
+    export type AddPromptToCollectionMutationBody = BodyType<AddPromptToCollectionInput>
+    export type AddPromptToCollectionMutationError = ErrorType<void>
+
+    /**
+ * @summary Add a prompt to a collection
+ */
+export const useAddPromptToCollection = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof addPromptToCollection>>, TError,{id: number;data: BodyType<AddPromptToCollectionInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof addPromptToCollection>>,
+        TError,
+        {id: number;data: BodyType<AddPromptToCollectionInput>},
+        TContext
+      > => {
+      return useMutation(getAddPromptToCollectionMutationOptions(options));
+    }
+
+export const getRemovePromptFromCollectionUrl = (id: number,
+    promptId: number,) => {
+
+
+
+
+  return `/api/collections/${id}/prompts/${promptId}`
+}
+
+/**
+ * @summary Remove a prompt from a collection
+ */
+export const removePromptFromCollection = async (id: number,
+    promptId: number, options?: RequestInit): Promise<void> => {
+
+  return customFetch<void>(getRemovePromptFromCollectionUrl(id,promptId),
+  {
+    ...options,
+    method: 'DELETE'
+
+
+  }
+);}
+
+
+
+
+export const getRemovePromptFromCollectionMutationOptions = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof removePromptFromCollection>>, TError,{id: number;promptId: number}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof removePromptFromCollection>>, TError,{id: number;promptId: number}, TContext> => {
+
+const mutationKey = ['removePromptFromCollection'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof removePromptFromCollection>>, {id: number;promptId: number}> = (props) => {
+          const {id,promptId} = props ?? {};
+
+          return  removePromptFromCollection(id,promptId,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type RemovePromptFromCollectionMutationResult = NonNullable<Awaited<ReturnType<typeof removePromptFromCollection>>>
+
+    export type RemovePromptFromCollectionMutationError = ErrorType<void>
+
+    /**
+ * @summary Remove a prompt from a collection
+ */
+export const useRemovePromptFromCollection = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof removePromptFromCollection>>, TError,{id: number;promptId: number}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof removePromptFromCollection>>,
+        TError,
+        {id: number;promptId: number},
+        TContext
+      > => {
+      return useMutation(getRemovePromptFromCollectionMutationOptions(options));
+    }
 

@@ -6,7 +6,11 @@
  * OpenAPI spec version: 0.1.0
  */
 
+export * from './addPromptToCollection201';
+export * from './addPromptToCollectionInput';
 export * from './category';
+export * from './collection';
+export * from './collectionInput';
 export * from './copyResult';
 export * from './enhanceInput';
 export * from './enhanceInputStyle';

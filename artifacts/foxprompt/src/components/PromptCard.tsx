@@ -7,6 +7,7 @@ import { useToast } from "@/hooks/use-toast";
 import { useQueryClient } from "@tanstack/react-query";
 import { useLocation } from "wouter";
 import type { Prompt } from "@workspace/api-client-react";
+import { SaveToCollectionButton } from "./SaveToCollectionButton";
 
 interface PromptCardProps {
   prompt: Prompt;
@@ -281,6 +282,7 @@ export function PromptCard({ prompt, onEnhance }: PromptCardProps) {
                 <Heart className="w-3 h-3" fill={isLiked ? "currentColor" : "none"} />
                 <span>{likeCount.toLocaleString()}</span>
               </button>
+              <SaveToCollectionButton promptId={prompt.id} />
               <button
                 data-testid={`button-copy-text-${prompt.id}`}
                 onClick={handleCopy}

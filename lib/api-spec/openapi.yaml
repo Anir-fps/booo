@@ -20,6 +20,8 @@ tags:
     description: AI prompt enhancement
   - name: stats
     description: Platform statistics
+  - name: collections
+    description: User prompt collections
 paths:
   /healthz:
     get:
@@ -382,8 +384,178 @@ paths:
         "401":
           description: Unauthorized
 
+  /collections/mine:
+    get:
+      operationId: getMyCollections
+      tags: [collections]
+      summary: Get current user's collections
+      responses:
+        "200":
+          description: User's collections
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Collection"
+        "401":
+          description: Unauthorized
+
+  /collections:
+    post:
+      operationId: createCollection
+      tags: [collections]
+      summary: Create a new collection
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CollectionInput"
+      responses:
+        "201":
+          description: Created collection
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Collection"
+        "401":
+          description: Unauthorized
+
+  /collections/{id}:
+    delete:
+      operationId: deleteCollection
+      tags: [collections]
+      summary: Delete a collection
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+        "401":
+          description: Unauthorized
+        "404":
+          description: Not found
+
+  /collections/{id}/prompts:
+    get:
+      operationId: getCollectionPrompts
+      tags: [collections]
+      summary: Get prompts in a collection
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Prompts in the collection
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Prompt"
+        "403":
+          description: Forbidden
+        "404":
+          description: Not found
+    post:
+      operationId: addPromptToCollection
+      tags: [collections]
+      summary: Add a prompt to a collection
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AddPromptToCollectionInput"
+      responses:
+        "201":
+          description: Added
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+        "401":
+          description: Unauthorized
+        "404":
+          description: Not found
+
+  /collections/{id}/prompts/{promptId}:
+    delete:
+      operationId: removePromptFromCollection
+      tags: [collections]
+      summary: Remove a prompt from a collection
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: promptId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Removed
+        "401":
+          description: Unauthorized
+        "404":
+          description: Not found
+
 components:
   schemas:
+    Collection:
+      type: object
+      required: [id, name, clerkId, isPublic, createdAt, promptCount]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        clerkId:
+          type: string
+        isPublic:
+          type: boolean
+        promptCount:
+          type: integer
+        createdAt:
+          type: string
+
+    CollectionInput:
+      type: object
+      required: [name]
+      properties:
+        name:
+          type: string
+          minLength: 1
+        isPublic:
+          type: boolean
+
+    AddPromptToCollectionInput:
+      type: object
+      required: [promptId]
+      properties:
+        promptId:
+          type: integer
+
     HealthStatus:
       type: object
       properties:

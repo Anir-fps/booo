@@ -398,3 +398,88 @@ export const GetMyPromptsResponseItem = zod.object({
 export const GetMyPromptsResponse = zod.array(GetMyPromptsResponseItem)
 
 
+/**
+ * @summary Get current user's collections
+ */
+export const GetMyCollectionsResponseItem = zod.object({
+  "id": zod.number(),
+  "name": zod.string(),
+  "clerkId": zod.string(),
+  "isPublic": zod.boolean(),
+  "promptCount": zod.number(),
+  "createdAt": zod.string()
+})
+export const GetMyCollectionsResponse = zod.array(GetMyCollectionsResponseItem)
+
+
+/**
+ * @summary Create a new collection
+ */
+
+
+
+export const CreateCollectionBody = zod.object({
+  "name": zod.string().min(1),
+  "isPublic": zod.boolean().optional()
+})
+
+
+/**
+ * @summary Delete a collection
+ */
+export const DeleteCollectionParams = zod.object({
+  "id": zod.coerce.number()
+})
+
+
+/**
+ * @summary Get prompts in a collection
+ */
+export const GetCollectionPromptsParams = zod.object({
+  "id": zod.coerce.number()
+})
+
+export const GetCollectionPromptsResponseItem = zod.object({
+  "id": zod.number(),
+  "title": zod.string().nullish(),
+  "text": zod.string(),
+  "enhancedText": zod.string().nullish(),
+  "imageUrl": zod.string().nullish(),
+  "videoUrl": zod.string().nullish(),
+  "categoryId": zod.number(),
+  "categoryName": zod.string(),
+  "authorId": zod.string().nullable(),
+  "authorName": zod.string().nullish(),
+  "authorAvatarUrl": zod.string().nullish(),
+  "copyCount": zod.number(),
+  "likeCount": zod.number().optional(),
+  "isLikedByMe": zod.boolean().optional(),
+  "isFeatured": zod.boolean(),
+  "isAdminCurated": zod.boolean(),
+  "tags": zod.array(zod.string()).optional(),
+  "createdAt": zod.string()
+})
+export const GetCollectionPromptsResponse = zod.array(GetCollectionPromptsResponseItem)
+
+
+/**
+ * @summary Add a prompt to a collection
+ */
+export const AddPromptToCollectionParams = zod.object({
+  "id": zod.coerce.number()
+})
+
+export const AddPromptToCollectionBody = zod.object({
+  "promptId": zod.number()
+})
+
+
+/**
+ * @summary Remove a prompt from a collection
+ */
+export const RemovePromptFromCollectionParams = zod.object({
+  "id": zod.coerce.number(),
+  "promptId": zod.coerce.number()
+})
+
+
