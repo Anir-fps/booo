@@ -1,11 +1,12 @@
 import { useState, useEffect } from "react";
-import { motion } from "framer-motion";
-import { Search, SlidersHorizontal, Flame, Sparkles, Star } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Search, Flame, Sparkles, Star, Upload } from "lucide-react";
 import { useListPrompts, useGetFeaturedPrompts, useGetTrendingPrompts, useListCategories, useGetPlatformStats, getListPromptsQueryKey } from "@workspace/api-client-react";
 import { Navbar } from "@/components/Navbar";
 import { PromptCard } from "@/components/PromptCard";
 import { Skeleton } from "@/components/ui/skeleton";
-import { useLocation } from "wouter";
+import { useLocation, Link } from "wouter";
+import { useAuth } from "@clerk/react";
 
 const SORT_OPTIONS = [
   { value: "newest", label: "Newest", icon: Sparkles },
@@ -15,7 +16,9 @@ const SORT_OPTIONS = [
 
 export default function FeedPage() {
   const [, setLocation] = useLocation();
+  const { isSignedIn } = useAuth();
   const [search, setSearch] = useState("");
+  const [fabHovered, setFabHovered] = useState(false);
   const [debouncedSearch, setDebouncedSearch] = useState("");
   const [category, setCategory] = useState("");
   const [sort, setSort] = useState("newest");
@@ -173,6 +176,34 @@ export default function FeedPage() {
             ))}
           </div>
         )}
+      </div>
+
+      {/* Floating upload button */}
+      <div className="fixed bottom-6 right-6 z-40">
+        <Link href={isSignedIn ? "/submit" : "/sign-in"}>
+          <motion.button
+            onHoverStart={() => setFabHovered(true)}
+            onHoverEnd={() => setFabHovered(false)}
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.97 }}
+            className="flex items-center gap-2 px-4 py-3.5 rounded-2xl bg-primary text-primary-foreground font-bold shadow-lg shadow-primary/30 hover:bg-primary/90 transition-colors"
+          >
+            <Upload className="w-5 h-5 flex-shrink-0" />
+            <AnimatePresence>
+              {fabHovered && (
+                <motion.span
+                  initial={{ width: 0, opacity: 0 }}
+                  animate={{ width: "auto", opacity: 1 }}
+                  exit={{ width: 0, opacity: 0 }}
+                  transition={{ duration: 0.18 }}
+                  className="text-sm overflow-hidden whitespace-nowrap"
+                >
+                  Upload Prompt
+                </motion.span>
+              )}
+            </AnimatePresence>
+          </motion.button>
+        </Link>
       </div>
     </div>
   );
